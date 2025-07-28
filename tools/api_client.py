@@ -180,7 +180,7 @@ if __name__ == "__main__":
             "authorization": f"Bearer {args.api_key}",
             "content-type": "application/msgpack",
         },
-    )
+    timeout=60)
 
     if response.status_code == 200:
         if args.streaming:
