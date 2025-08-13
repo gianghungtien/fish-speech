@@ -1,6 +1,5 @@
 import math
 from pathlib import Path
-from random import Random
 
 import click
 from loguru import logger
@@ -8,6 +7,7 @@ from pydub import AudioSegment
 from tqdm import tqdm
 
 from fish_speech.utils.file import AUDIO_EXTENSIONS, list_files, load_filelist
+import secrets
 
 
 @click.command()
@@ -52,7 +52,7 @@ def main(root, val_ratio, val_count, filelist, min_duration, max_duration):
         f"Found {len(files)} files, remaining {len(filtered_files)} files after filtering"
     )
 
-    Random(42).shuffle(filtered_files)
+    secrets.SystemRandom().Random(42).shuffle(filtered_files)
 
     if val_count is None and val_ratio is None:
         logger.info("Validation ratio and count not specified, using min(20%, 100)")
