@@ -1,4 +1,3 @@
-import random
 import warnings
 from importlib.util import find_spec
 from typing import Callable
@@ -9,6 +8,7 @@ from omegaconf import DictConfig
 
 from .logger import RankedLogger
 from .rich_utils import enforce_tags, print_config_tree
+import secrets
 
 log = RankedLogger(__name__, rank_zero_only=True)
 
@@ -123,7 +123,7 @@ def set_seed(seed: int):
     if seed > (1 << 31):
         seed = 1 << 31
 
-    random.seed(seed)
+    secrets.SystemRandom().seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
 
